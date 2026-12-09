@@ -21,7 +21,7 @@ void _setup_gpio() {
     bruceConfigPins.i2c_bus = {(gpio_num_t)33, (gpio_num_t)26}; // sda, scl (Grove)
     bruceConfigPins.rfTx = 33;
     bruceConfigPins.rfRx = 26;
-    bruceConfigPins.irTx = -1;
+    bruceConfigPins.irTx = 15;
     bruceConfigPins.irRx = 26;
     bruceConfigPins.rotation = 0;
     bruceConfigPins.uart_bus = {(gpio_num_t)22, (gpio_num_t)21};   // rx, tx
