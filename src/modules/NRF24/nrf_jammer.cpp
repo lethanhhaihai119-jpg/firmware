@@ -199,11 +199,11 @@ void nrf_jammer() {
             
 
                     if (CHECK_NRF_SPI(mode)) {
-            size_t cnt = modes[nodeIndex].count;
+            size_t cnt = modes[modeIndex].count;
             uint8_t ch_idx2 = (ch_idx + (cnt / 2)) % cnt;
             NRFradio.setChannel(modes[nodeIndex].channels[ch_idx]);
             NRFradio2.setChannel(modes[nodeIndex].channels[ch_idx2]);
-                    }
+                    }                   
                         if (check(NextPress)) {
 
                 modeIndex++;
@@ -231,7 +231,7 @@ void nrf_jammer() {
 
  if (CHECK_NRF_SPI(mode)) {
         
-            NRFradio.stopConstCarrier();
+            NRFradio2.stopConstCarrier();
      NRFradio.stopConstCarrier();
             digitalWrite(bruceConfigPins.NRF24_bus.io0, LOW);
 
@@ -239,7 +239,7 @@ void nrf_jammer() {
         if ((CHECK_NRF_UART(mode)) || (CHECK_NRF_BOTH(mode))) { NRFSerial.println("OFF"); }
 
         if (safetyTimeoutReached) { displayWarning("Safety timeout (30s) reached", true); }
-
+}
     } else {
         displayError("NRF24 not found", true);
     }
