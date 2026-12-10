@@ -201,8 +201,8 @@ void nrf_jammer() {
                     if (CHECK_NRF_SPI(mode)) {
             size_t cnt = modes[modeIndex].count;
             uint8_t ch_idx2 = (ch_idx + (cnt / 2)) % cnt;
-            NRFradio.setChannel(modes[nodeIndex].channels[ch_idx]);
-            NRFradio2.setChannel(modes[nodeIndex].channels[ch_idx2]);
+            NRFradio.setChannel(modes[modeIndex].channels[ch_idx]);
+            NRFradio2.setChannel(modes[modeIndex].channels[ch_idx2]);
                     }                   
                         if (check(NextPress)) {
 
