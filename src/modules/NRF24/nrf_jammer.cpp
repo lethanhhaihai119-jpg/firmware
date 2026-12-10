@@ -3,6 +3,9 @@
 #include "core/mykeyboard.h"
 #include "nrf_common.h"
 #include <globals.h>
+extern SPIClass *NRFSPI;
+RF24 NRFradio2(27, 26);
+
 
 static constexpr unsigned long NRF_SAFETY_TIMEOUT_MS = 30000UL;
 
@@ -110,6 +113,14 @@ void nrf_jammer() {
                     }
                 }
             }
+                    if (NRFradio2.begin(NRFSPI)) {
+            NRFradio2.setPALevel(RF24_PA_MAX);
+            NRFradio2.startConstCarrier(RF24_PA_MAX, 45);
+            NRFradio2.setAddressWidth(5);
+            NRFradio2.setPayloadSize(2);
+            NRFradio2.setDataRate(RF24_2MBPS);
+                    }
+            
         }
 
         drawMainBorder();
@@ -179,10 +190,22 @@ void nrf_jammer() {
                 ch_idx = shuffled_idx[hopIndex];
             } else {
                 ch_idx = hopIndex;
-            }
-            if (CHECK_NRF_SPI(mode)) { NRFradio.setChannel(modes[modeIndex].channels[ch_idx]); }
+                    
+            
+            
+            
+                    
+                           
+            
 
-            if (check(NextPress)) {
+                    if (CHECK_NRF_SPI(mode)) {
+            size_t cnt = modes[nodeIndex].count;
+            uint8_t ch_idx2 = (ch_idx + (cnt / 2)) % cnt;
+            NRFradio.setChannel(modes[nodeIndex].channels[ch_idx]);
+            NRFradio2.setChannel(modes[nodeIndex].channels[ch_idx2]);
+                    }
+                        if (check(NextPress)) {
+
                 modeIndex++;
                 if (modeIndex >= (int)(sizeof(modes) / sizeof(modes[0]))) modeIndex = 0;
                 hopIndex = 0;
@@ -207,7 +230,9 @@ void nrf_jammer() {
         }
 
  if (CHECK_NRF_SPI(mode)) {
+        
             NRFradio.stopConstCarrier();
+     NRFradio.stopConstCarrier();
             digitalWrite(bruceConfigPins.NRF24_bus.io0, LOW);
 
         }
