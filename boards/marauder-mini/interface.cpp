@@ -35,7 +35,7 @@ void _setup_gpio() {
         (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
     }; // sck,miso,mosi,cs,gdo0,gdo2
     bruceConfigPins.NRF24_bus = {
-        (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)17, (gpio_num_t)16
+                (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)33, (gpio_num_t)25
     }; // sck,miso,mosi,cs(ss),ce
     bruceConfigPins.SDCARD_bus = {
         (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)4
