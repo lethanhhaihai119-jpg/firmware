@@ -29,13 +29,13 @@ void _setup_gpio() {
     bruceConfigPins.badusb_bus = {(gpio_num_t)22, (gpio_num_t)21}; // rx, tx
     // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
     bruceConfigPins.outer_bus = {(gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)1};
-    bruceConfigPins.PN532_bus = {(gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)1};
+    bruceConfigPins.PN532_bus = {(gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, GPIO_NUM_NC};
     // CC1101/NRF24/SDCARD share the main SPI bus (sck=18, miso=19, mosi=23)
     bruceConfigPins.CC1101_bus = {
         (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
     }; // sck,miso,mosi,cs,gdo0,gdo2
     bruceConfigPins.NRF24_bus = {
-                (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)32, (gpio_num_t)27
+                (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, (gpio_num_t)17, (gpio_num_t)16
     }; // sck,miso,mosi,cs(ss),ce
     bruceConfigPins.SDCARD_bus = {
         (gpio_num_t)18, (gpio_num_t)19, (gpio_num_t)23, GPIO_NUM_NC
